@@ -22,7 +22,7 @@ Orden obligatorio: 1) Supabase, 2) Render, 3) Vercel.
    - Start Command: `npm start`
 3. En **Environment**, agrega estas variables:
    - `DATABASE_URL`: la cadena de Supabase del paso 1.
-   - `SESSION_SECRET`, `PHONE_HMAC_SECRET`, `PHONE_ENCRYPTION_KEY`: valores nuevos (ver `.env.example`).
+   - `SESSION_SECRET`, `PHONE_HMAC_SECRET`, `PHONE_ENCRYPTION_KEY`: valores nuevos (ver `.env.example`). Conserva el mismo `PHONE_ENCRYPTION_KEY` de forma permanente y úsalo en todas las instancias; cambiarlo impide descifrar placas, teléfonos y domicilios guardados.
    - `REALTIME_PUBLIC_URL`: `wss://TU-APP.onrender.com/ws` (la misma URL de Render, cambiando `https` por `wss`).
    - `REALTIME_ALLOWED_ORIGINS`: la URL pública de Vercel, por ejemplo `https://TU-APP.vercel.app`.
 4. Crea el servicio. Cuando termine, Render te da una URL como `https://cuidared-xxxx.onrender.com`. Pruébala en el navegador.

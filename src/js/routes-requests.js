@@ -62,13 +62,9 @@ function formatAddress(address) {
 function readStoredText(value) {
   if (!value) return "";
   if (!Buffer.isBuffer(value)) return String(value);
-  // MySQL devuelve VARBINARY como Buffer; primero se intenta el formato
-  // cifrado heredado y, si no coincide, se interpreta como texto plano.
-  try {
-    return decryptSensitiveValue(value);
-  } catch (error) {
-    return value.toString("utf8");
-  }
+  // El descifrado valida la etiqueta AES-GCM; no se deben exponer bytes
+  // cifrados como si fueran texto si la clave o el contenido no coinciden.
+  return decryptSensitiveValue(value);
 }
 
 // Cifra un texto de domicilio antes de guardarlo. Los campos vacíos quedan en NULL.
